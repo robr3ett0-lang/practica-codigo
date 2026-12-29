@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>ElectroKit</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Caja de herramientas electrónica</p>
+      <h1>⚡ ElectroKit</h1>
+      <p>Calculadoras rápidas para móvil y PC. Funciona sin internet después de la primera carga.</p>
+    </div>
+    <button id="installBtn" class="ghost" hidden>Instalar app</button>
+  </header>
+
+  <nav class="tabs" aria-label="Herramientas">
+    <button class="tab active" data-tab="ohm">Ley de Ohm</button>
+    <button class="tab" data-tab="resistor">Resistencias</button>
+    <button class="tab" data-tab="battery">Batería</button>
+    <button class="tab" data-tab="converter">Conversor</button>
+    <button class="tab" data-tab="history">Historial</button>
+  </nav>
+
+  <main>
+    <section id="ohm" class="panel active">
+      <h2>Ley de Ohm</h2>
+      <p class="hint">Escribe dos valores y ElectroKit calcula los demás.</p>
+      <div class="grid">
+        <label>Voltaje (V)<input id="volt" type="number" inputmode="decimal" step="any" placeholder="5"></label>
+        <label>Corriente (A)<input id="amp" type="number" inputmode="decimal" step="any" placeholder="0.5"></label>
+        <label>Resistencia (Ω)<input id="ohmValue" type="number" inputmode="decimal" step="any" placeholder="10"></label>
+        <label>Potencia (W)<input id="watt" type="number" inputmode="decimal" step="any" placeholder="2.5"></label>
+      </div>
+      <div class="actions">
+        <button class="primary" id="calcOhm">Calcular</button>
+        <button class="ghost" data-clear="ohm">Limpiar</button>
+      </div>
+      <output id="ohmResult" class="result">Ejemplo: 5 V y 10 Ω dan 0.5 A y 2.5 W.</output>
+    </section>
+
+    <section id="resistor" class="panel">
+      <h2>Código de colores</h2>
+      <p class="hint">Resistencia de 4 bandas.</p>
+      <div class="grid">
+        <label>Primera banda<select id="band1"></select></label>
+        <label>Segunda banda<select id="band2"></select></label>
+        <label>Multiplicador<select id="multiplier"></select></label>
+        <label>Tolerancia<select id="tolerance"></select></label>
+      </div>
+      <div class="resistor-preview" aria-hidden="true">
+        <span id="preview1"></span><span id="preview2"></span><span id="preview3"></span><span id="preview4"></span>
+      </div>
+      <output id="resistorResult" class="result"></output>
+    </section>
+
+    <section id="battery" class="panel">
+      <h2>Duración de batería</h2>
+      <p class="hint">Estimación sencilla: capacidad ÷ consumo, ajustada por eficiencia.</p>
+      <div class="grid">
+        <label>Capacidad (mAh)<input id="capacity" type="number" inputmode="decimal" step="any" placeholder="3000"></label>
+        <label>Consumo (mA)<input id="consumption" type="number" inputmode="decimal" step="any" placeholder="250"></label>
+        <label>Eficiencia (%)<input id="efficiency" type="number" inputmode="decimal" step="any" value="85"></label>
+      </div>
+      <div class="actions">
+        <button class="primary" id="calcBattery">Calcular</button>
+        <button class="ghost" data-clear="battery">Limpiar</button>
+      </div>
+      <output id="batteryResult" class="result">Ejemplo: 3000 mAh con consumo de 250 mA.</output>
+    </section>
+
+    <section id="converter" class="panel">
+      <h2>Conversor de unidades</h2>
+      <div class="grid">
+        <label>Valor<input id="convertValue" type="number" inputmode="decimal" step="any" placeholder="1000"></label>
+        <label>De<select id="fromUnit"></select></label>
+        <label>A<select id="toUnit"></select></label>
+      </div>
+      <div class="actions">
+        <button class="primary" id="calcConvert">Convertir</button>
+        <button class="ghost" id="swapUnits">Intercambiar</button>
+      </div>
+      <output id="convertResult" class="result">Ejemplo: 1000 mA = 1 A.</output>
+    </section>
+
+    <section id="history" class="panel">
+      <h2>Historial</h2>
+      <p class="hint">Se guarda solo en este dispositivo.</p>
+      <ul id="historyList" class="history"></ul>
+      <button class="ghost danger" id="clearHistory">Borrar historial</button>
+    </section>
+  </main>
+
+  <footer>Hecho para aprender electrónica y programación, poco a poco.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
